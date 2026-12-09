@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NoQs Scan &amp; Order — Digital Menu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <div class="brand">
+                <div class="brand-logo" aria-hidden="true">
+                    <svg viewBox="0 0 64 64" width="38" height="38" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="64" height="64" rx="14" fill="#47128C" />
+                        <circle cx="17" cy="21" r="5" fill="#FFFFFF" />
+                        <path
+                            d="M24 47V29C24 21.8 29.6 17 36.5 17C43.4 17 49 21.8 49 29V47L42 42.5V29.5C42 25.8 39.6 23.5 36.5 23.5C33.4 23.5 31 25.8 31 29.5V42.5L24 47Z"
+                            fill="#FFFFFF" />
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <div class="brand-title-row">
+                        <span class="brand-name">NoQs</span>
+                        <span class="brand-badge">Scan &amp; Order</span>
+                    </div>
+                    <h1 id="restaurantName" class="restaurant-name">NoQs Bistro &amp; Kitchen</h1>
+                </div>
+            </div>
+
+            <div class="header-meta">
+                <span class="table-pill">
+                    <span class="live-dot" aria-hidden="true"></span>
+                    Live Digital Menu
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container main-content">
+        <section class="controls-panel" aria-label="Menu search and filters">
+            <div class="search-row">
+                <div class="search-input-wrap">
+                    <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none"
+                        stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8" />
+                        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    </svg>
+                    <input type="search" id="searchInput" class="search-input"
+                        placeholder="Search dishes, ingredients, or tags (e.g., paneer, spicy, biryani)..."
+                        aria-label="Search menu items by name or tags" autocomplete="off" />
+                    <button type="button" id="clearSearchBtn" class="clear-search-btn hidden"
+                        aria-label="Clear search text">
+                        &times;
+                    </button>
+                </div>
+
+                <div class="diet-filter-group" role="group" aria-label="Dietary preference filter">
+                    <button type="button" class="diet-btn active" data-diet="all" aria-pressed="true">
+                        All
+                    </button>
+                    <button type="button" class="diet-btn" data-diet="veg" aria-pressed="false">
+                        <span class="diet-indicator veg" aria-hidden="true"><span></span></span>
+                        Veg
+                    </button>
+                    <button type="button" class="diet-btn" data-diet="non-veg" aria-pressed="false">
+                        <span class="diet-indicator non-veg" aria-hidden="true"><span></span></span>
+                        Non-Veg
+                    </button>
+                </div>
+            </div>
+
+            <div class="category-row">
+                <div id="categoryFilters" class="category-pills" role="group" aria-label="Food category filter"></div>
+            </div>
+
+            <div class="results-bar">
+                <p id="resultCount" class="result-count" aria-live="polite">Loading menu...</p>
+                <button type="button" id="clearFiltersBtn" class="clear-filters-btn hidden">
+                    Clear all filters
+                </button>
+            </div>
+        </section>
+
+        <section id="loadingState" class="state-box" aria-live="polite">
+            <div class="spinner" aria-hidden="true"></div>
+            <h2>Fetching fresh menu...</h2>
+            <p>Connecting to NoQs live menu data.</p>
+        </section>
+
+        <section id="errorState" class="state-box error-state hidden" role="alert">
+            <div class="state-icon" aria-hidden="true">!</div>
+            <h2>Unable to load menu</h2>
+            <p id="errorMessage">Something went wrong while fetching the menu data.</p>
+            <button type="button" id="retryBtn" class="primary-btn">Try Again</button>
+        </section>
+
+        <section id="emptyState" class="state-box empty-state hidden" aria-live="polite">
+            <div class="state-icon empty-icon" aria-hidden="true">?</div>
+            <h2>No matching dishes found</h2>
+            <p>Try adjusting your search keywords, category, or Veg/Non-Veg filter.</p>
+            <button type="button" id="emptyClearBtn" class="primary-btn">Reset Filters</button>
+        </section>
+
+        <section id="menuGrid" class="menu-grid" aria-label="Menu items"></section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>Powered by <strong>NoQs Digital</strong> &bull; Scan &amp; Order Menu Engine</p>
+        </div>
+    </footer>
+
+    <script src="script.js" defer></script>
+</body>
+
+</html>
